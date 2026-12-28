@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Lead Flow Live approval</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--green:#59BA48;--deep:#2E7D22;--ink:#000;--muted:#4d524b;--line:#D8DBD6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+section{padding-block:clamp(36px,5vw,72px)}
+h2{margin:0 0 clamp(18px,2.4vw,30px);font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+p{margin:0}
+img{display:block;width:100%;height:auto}
+.logo{display:block;flex:none}
+figure{margin:0}
+figcaption{padding-top:14px;line-height:1.35}
+figcaption b{display:block;font-weight:700}
+figcaption span{color:var(--muted);font-size:15px}
+.view{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;box-shadow:0 10px 30px rgb(8 32 6/.22);transition:transform .25s}
+.view:hover{transform:translateY(-4px)}
+:focus-visible{outline:3px solid #000;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--green);padding-block:clamp(24px,3.4vw,44px) 0;isolation:isolate}
+.swoosh{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(130px,23vw,320px);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.intro{padding-bottom:max(15vw,118px);display:grid;gap:clamp(18px,2.4vw,30px);justify-items:start}
+h1{margin:0;font-size:clamp(34px,5vw,64px);line-height:.98;letter-spacing:-.045em;font-weight:300}
+h1 b{display:block;font-size:1.34em;font-weight:700;margin-left:-.05em}
+.lead{font-size:clamp(18px,1.8vw,22px);line-height:1.35;font-weight:700;}
+.lead small{display:block;margin-top:6px;font-size:17px;font-weight:500}
+.fan{position:relative;aspect-ratio:1.12;margin-bottom:clamp(18px,3vw,40px)}
+.fan img{position:absolute;box-shadow:0 18px 44px rgb(6 26 4/.42)}
+.fan img:nth-child(1){width:37%;left:0;top:9%;transform:rotate(-5deg)}
+.fan img:nth-child(2){width:41%;right:0;top:15%;transform:rotate(5deg)}
+.fan img:nth-child(3){width:51%;left:23%;top:12%}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.intro{padding-bottom:0}.fan{margin-top:-4%}h1{font-size:44px}.hero .logo{width:72px;height:auto}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div class="intro">
+<svg class="logo" role="img" aria-label="Big Block, LPT Realty" width="92" height="110" viewBox="87.03 63.02 773.29 925.85"><path d="M798.52 875.97C798.95 876.28 793.02 882.32 793.02 884.88L793.02 925.3L820.9 887.9C823.76 882.8 818.78 879.72 816.41 875.97L853.57 875.97L818.14 920.49L860.45 985.58L828.11 985.58C825.41 985.58 816.39 977.14 814.43 974.54L793.02 937.62L793.02 976.67C793.02 979.12 797.3 983.36 798.52 985.58L757.24 985.58C759.64 980.96 762.14 976.54 762.75 971.2C764.23 958.16 764.46 893.94 761.29 883.58C760.43 880.75 758.38 878.63 757.24 875.97ZM323.75 875.97L323.75 897.89C302.32 884.57 276.44 884.76 269.39 912.95C262.86 939.04 271.64 977.85 305.87 970.51L305.87 941.05C305.87 938.29 302.12 931.94 300.36 929.41L333.39 929.41L333.39 982.84C284.34 1000.18 225.12 978.6 237.47 918.17C245.93 876.72 286.62 866.12 323.75 875.97M739.34 897.89C717.05 883.33 686.03 887.25 682.95 917.78C677.82 968.43 710.36 982.47 753.1 962.29C753.83 963.06 747.96 981.71 747.29 982.51C742.81 987.82 710.34 988.98 702.91 988.3C636.23 982.17 632.64 885.53 697.73 873.59C710.76 871.2 724.54 872.53 737.38 875.88ZM483.39 875.97C481.63 878.51 477.88 884.86 477.88 887.62L477.88 967.77C486.42 968.85 496.11 970.06 504.72 969.14C510.83 968.49 513.88 965.57 519.16 963.66L513.66 985.58L442.1 985.58C445.35 981.13 447.13 978.26 447.68 972.63C448.78 961.31 448.83 887.61 445.92 881.08C444.98 878.96 442.82 878 442.1 875.97ZM224.67 875.97C221.07 880.29 219.64 881.73 219.11 887.55C218.02 899.2 217.88 973.8 220.86 980.47C221.8 982.59 223.96 983.55 224.67 985.58L183.39 985.58C185.79 980.96 188.29 976.54 188.9 971.2C190.38 958.16 190.61 893.94 187.44 883.58C186.57 880.75 184.53 878.63 183.39 875.97ZM571.89 969.39C542.63 958.34 541.7 894.12 575.27 890.02C620.38 884.51 621.48 988.11 571.89 969.39M578.11 872.2C502.73 874.41 499.14 981.79 569.42 988.3C662.2 996.89 664.1 869.68 578.11 872.2M402.87 960.9C399 971.53 391.12 970.1 381.55 967.77L381.55 932.14C400.7 928.57 408.85 944.48 402.87 960.9M381.55 893.1C381.55 890.09 393.78 889.35 396.08 896.44C399.66 907.43 394.4 919.91 381.55 918.45ZM411.83 923.91C414.29 920.38 418.3 919.79 421.52 916.45C434.86 902.62 425.27 878.99 407.01 875.97L345.77 875.97C346.49 878 348.65 878.96 349.59 881.08C352.5 887.61 352.45 961.31 351.35 972.63C350.8 978.26 349.02 981.13 345.77 985.58L404.26 985.58C405.31 985.58 414.77 982.14 416.48 981.3C440.93 969.2 441.16 928.16 411.83 923.91M142.8 962.3C138.19 972.64 122.84 969.68 122.84 967.08L122.84 932.14C141.97 928.42 149.76 946.7 142.8 962.3M122.84 891.04C144.5 887.7 142.32 920.26 122.84 918.45ZM151.74 923.91C156.29 919.25 162.51 917.48 165.77 911.18C173.52 896.23 163.18 878.28 146.92 875.97C129.05 873.44 105.56 877.86 87.06 875.97C88.2 878.63 90.25 880.75 91.11 883.58C94.28 893.94 94.05 958.16 92.57 971.2C91.96 976.54 89.46 980.96 87.06 985.58L144.17 985.58C148.62 985.58 162 978.86 165.55 975.36C182.07 959.07 176.95 926.35 151.74 923.91M251.92 222.84L91.55 222.84L91.55 63.18L251.92 63.18ZM658.17 222.84L497.81 222.84L497.81 63.18L658.17 63.18ZM855.95 222.84L695.59 222.84L695.59 63.18L855.95 63.18ZM251.92 419.75L91.55 419.75L91.55 260.09L251.92 260.09ZM658.17 419.75L497.81 419.75L497.81 260.09L658.17 260.09ZM855.95 419.75L695.59 419.75L695.59 260.09L855.95 260.09ZM658.17 621.98L497.81 621.98L497.81 462.32L658.17 462.32ZM855.95 621.98L695.59 621.98L695.59 462.32L855.95 462.32ZM658.17 824.21L497.81 824.21L497.81 664.55L658.17 664.55ZM855.95 824.21L695.59 824.21L695.59 664.55L855.95 664.55ZM454.37 222.84L294.01 222.84L294.01 63.18L454.37 63.18ZM454.37 419.5L294.01 419.5L294.01 259.84L454.37 259.84ZM287.53 629.73C285.46 627.39 283.01 625.55 280.13 624.17C277.25 622.81 274.12 622.12 270.78 622.12C267.43 622.12 266.65 622.52 264.46 623.31C262.24 624.09 260.2 625.15 258.29 626.53C256.36 627.91 254.69 629.48 253.24 631.28C251.79 633.07 250.8 635.07 250.21 637.21L250.21 657.25C251.17 659.59 252.43 661.78 253.95 663.85C255.48 665.89 257.18 667.66 259.05 669.11C260.91 670.59 262.96 671.75 265.14 672.63C267.41 673.46 269.65 673.91 271.96 673.91C275.3 673.91 278.36 673.17 281.09 671.72C283.82 670.24 286.16 668.3 288.12 665.86C290.09 663.43 291.59 660.65 292.65 657.52C293.71 654.4 294.22 651.18 294.22 647.86C294.22 644.54 293.63 641.02 292.43 637.92C291.22 634.79 289.6 632.07 287.53 629.73M300.64 710.39C299.49 710.39 298.53 710.64 297.79 711.15C297.05 711.67 296.68 712.33 296.68 713.2C296.68 714.05 296.98 714.64 297.54 715.16C298.11 715.73 298.85 716 299.73 716C300.52 716 301.29 715.85 301.97 715.55C302.69 715.26 303.23 714.87 303.62 714.32C304.04 713.96 304.23 713.59 304.23 713.17L304.23 711.08C303.67 710.86 303.11 710.68 302.46 710.56C301.85 710.44 301.23 710.39 300.64 710.39M286.7 705.77C286.28 705.37 285.79 705.08 285.25 704.86C284.7 704.63 284.11 704.51 283.5 704.51C282.88 704.51 282.32 704.63 281.75 704.86C281.21 705.08 280.72 705.37 280.3 705.77C279.88 706.16 279.56 706.62 279.29 707.19C279.05 707.76 278.87 708.38 278.82 709.04L288.22 709.04C288.17 708.38 288 707.76 287.73 707.19C287.46 706.62 287.11 706.16 286.7 705.77M273.29 778.16C198.93 778.16 138.41 717.65 138.41 643.28C138.41 568.92 198.93 508.38 273.29 508.38C347.66 508.38 408.2 568.89 408.2 643.28C408.2 717.67 347.68 778.16 273.29 778.16M91.56 824.21L455.05 824.21L455.05 462.32L91.56 462.32ZM365.54 682.25C363.52 683.23 360.74 684.31 357.2 685.54C353.66 686.77 349.87 687.36 345.84 687.36C341.8 687.36 340.99 687.02 338.8 686.33C336.59 685.64 334.64 684.63 332.97 683.26C331.3 681.91 329.96 680.11 329.01 677.92C328.05 675.73 327.58 673.07 327.58 669.95L327.58 622.1L317.67 622.1L317.67 609.66L327.58 609.66L327.58 584.51L343.4 584.51L343.4 609.68L359.81 609.68L359.81 622.12L343.43 622.12L343.43 664.83C343.62 667.56 344.46 669.53 345.93 670.76C347.41 671.99 349.25 672.58 351.47 672.58C353.68 672.58 355.77 672.19 357.79 671.4C359.81 670.61 361.28 670 362.24 669.5ZM339.81 721.78C339.49 722.69 338.95 723.45 338.16 724.07C337.37 724.68 336.39 724.98 335.16 724.98C333.93 724.98 334.66 724.98 334.42 724.93C334.17 724.93 333.88 724.83 333.56 724.73L333.56 721.83C333.86 721.88 334.15 721.95 334.45 721.98C334.74 722.03 334.96 722.03 335.13 722.03C335.38 722.03 335.6 721.98 335.8 721.86C336 721.73 336.19 721.56 336.39 721.26C336.59 720.99 336.78 720.57 337 720.08C337.2 719.57 337.45 718.9 337.71 718.11L331.34 702.35L334.69 702.35L339.49 715.21L343.77 702.35L346.84 702.35ZM328.44 718.02C327.7 718.26 326.94 718.39 326.11 718.39C325.27 718.39 325.1 718.31 324.65 718.16C324.19 718.02 323.79 717.82 323.45 717.52C323.11 717.23 322.83 716.88 322.64 716.42C322.44 715.97 322.34 715.41 322.34 714.77L322.34 704.9L320.3 704.9L320.3 702.35L322.34 702.35L322.34 697.16L325.61 697.16L325.61 702.35L328.98 702.35L328.98 704.9L325.61 704.9L325.61 713.71C325.66 714.28 325.84 714.67 326.13 714.94C326.43 715.19 326.82 715.31 327.26 715.31C327.7 715.31 328.15 715.23 328.57 715.06C328.98 714.89 329.28 714.77 329.48 714.67L330.16 717.33C329.75 717.52 329.18 717.75 328.44 718.02M317.37 718.16C316.71 718.29 316.14 718.36 315.62 718.36C314.49 718.36 313.63 718.04 312.99 717.43C312.38 716.81 312.06 715.93 312.06 714.77L312.06 696.1L315.33 696.1L315.33 713.56C315.33 714.15 315.48 714.6 315.77 714.94C316.07 715.29 316.48 715.43 317.03 715.43C317.57 715.43 317.5 715.38 317.79 715.31C318.09 715.24 318.36 715.14 318.6 715.04L319.07 717.65C318.6 717.87 318.04 718.04 317.37 718.16M308.05 663.43C306.43 668.25 304.11 672.46 301.14 676C298.16 679.57 294.64 682.39 290.56 684.49C286.5 686.6 282.02 687.66 277.13 687.66C271.1 687.66 265.76 686.18 261.16 683.28C256.56 680.36 252.92 676.54 250.24 671.87L250.24 717.38L234.42 717.38L234.42 609.68L248.37 609.68L248.37 623.43C251.25 618.86 254.96 615.19 259.51 612.46C264.07 609.73 269.21 608.35 274.96 608.35C280.72 608.35 284.88 609.43 289.2 611.57C293.51 613.71 297.25 616.59 300.42 620.21C303.6 623.82 306.05 628 307.83 632.78C309.6 637.55 310.48 642.57 310.48 647.86C310.48 653.15 309.67 658.61 308.05 663.43M308.29 718.14C307.98 718.19 307.7 718.24 307.48 718.26L306.82 718.26C306.18 718.26 305.69 718.09 305.34 717.77C305 717.45 304.78 717.03 304.7 716.54L304.61 715.53C303.92 716.46 303.05 717.16 302.05 717.67C301.09 718.16 300 718.41 298.85 718.41L298.85 718.43C298.09 718.43 297.39 718.31 296.76 718.07C296.12 717.82 295.55 717.48 295.09 717.03C294.62 716.59 294.25 716.07 293.98 715.46C293.71 714.84 293.58 714.2 293.58 713.49C293.58 712.78 293.73 712.06 294.05 711.47C294.37 710.88 294.81 710.34 295.41 709.9C296 709.46 296.68 709.11 297.47 708.86C298.28 708.62 299.17 708.5 300.13 708.5C301.09 708.5 301.58 708.57 302.29 708.69C303 708.82 303.64 708.99 304.21 709.21L304.21 708.12C304.21 706.97 303.89 706.06 303.23 705.39C302.56 704.73 301.63 704.41 300.4 704.41C299.17 704.41 298.75 704.56 297.96 704.88C297.15 705.2 296.34 705.64 295.48 706.23L294.47 704.12C296.46 702.74 298.53 702.07 300.7 702.07C302.86 702.07 304.48 702.64 305.66 703.75C306.84 704.86 307.43 706.45 307.43 708.52L307.43 714.23C307.43 714.94 307.73 715.29 308.29 715.31ZM291.47 710.83C291.47 711.05 291.42 711.23 291.42 711.35L279 711.35C279.05 712.06 279.22 712.68 279.49 713.25C279.76 713.81 280.11 714.3 280.52 714.72C280.94 715.14 281.43 715.46 281.97 715.68C282.52 715.9 283.08 716.02 283.67 716.02C284.26 716.02 284.53 715.97 284.95 715.85C285.37 715.73 285.76 715.58 286.13 715.36C286.48 715.14 286.79 714.89 287.09 714.6C287.36 714.3 287.58 713.96 287.73 713.59L290.51 714.4C289.97 715.58 289.08 716.57 287.85 717.3C286.62 718.07 285.17 718.43 283.55 718.43L283.52 718.43C282.32 718.43 281.21 718.21 280.23 717.8C279.24 717.35 278.38 716.76 277.69 716.02C276.98 715.29 276.44 714.43 276.07 713.42C275.68 712.43 275.5 711.38 275.5 710.29C275.5 709.21 275.7 708.12 276.07 707.14C276.46 706.16 277 705.27 277.69 704.51C278.38 703.75 279.24 703.16 280.23 702.74C281.21 702.3 282.32 702.1 283.55 702.1C284.78 702.1 285.84 702.32 286.82 702.77C287.8 703.21 288.64 703.8 289.33 704.54C290.02 705.27 290.56 706.13 290.93 707.09C291.3 708.08 291.47 709.09 291.47 710.14ZM274.3 705.2L274.3 705.22C273.04 705.27 271.91 705.57 270.93 706.11C269.95 706.68 269.25 707.46 268.84 708.47L268.84 718.14L265.57 718.14L265.57 702.37L268.59 702.37L268.59 705.91C269.13 704.83 269.82 703.95 270.68 703.3C271.54 702.64 272.48 702.3 273.46 702.22L274.3 702.22ZM211.27 686.38C208.1 687.02 205.29 687.34 202.79 687.34C197.32 687.34 193.09 685.84 190.07 682.82C187.04 679.79 185.54 675.51 185.54 669.95L185.54 579.39L201.36 579.39L201.36 664.09C201.36 666.92 202.07 669.14 203.52 670.76C204.98 672.36 206.97 673.17 209.55 673.17C212.13 673.17 211.82 672.97 213.21 672.58C214.59 672.19 215.92 671.75 217.18 671.25L219.46 683.82C217.18 684.91 214.42 685.74 211.27 686.38M273.29 519.72C205.17 519.72 149.73 575.14 149.73 643.28C149.73 711.42 205.15 766.85 273.29 766.85C341.43 766.85 396.86 711.42 396.86 643.28C396.86 575.14 341.43 519.72 273.29 519.72" fill="#000"/></svg>
+<h1><b>Dynamic</b> Lead Flow Live</h1>
+<p class="lead">Social graphics and captions for approval<small>Nine posts and a seven slide carousel. One post has two layouts to choose from.</small></p>
+</div>
+<div class="fan" aria-hidden="true">
+<img src="img/story-2.webp" width="1440" height="2560" alt="">
+<img src="img/feed-3.webp" width="1440" height="1800" alt="">
+<img src="img/feed-1.webp" width="1440" height="1800" alt="">
+</div>
+</div>
+<svg class="swoosh" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 196.0C380 96.0 900 262.0 1450 40.0L1450 43.1C900 263.2 380 97.1 -10 196.2Z" fill="#c4f7b6"/><path d="M-10 196.1C380 96.9 900 262.9 1450 42.5L1450 45.6C900 264.1 380 98.0 -10 196.3Z" fill="#b6f0a7"/><path d="M-10 196.3C380 97.8 900 263.9 1450 45.0L1450 48.1C900 265.0 380 98.9 -10 196.4Z" fill="#a7e998"/><path d="M-10 196.4C380 98.7 900 264.8 1450 47.5L1450 50.6C900 266.0 380 99.8 -10 196.6Z" fill="#99e289"/><path d="M-10 196.5C380 99.6 900 265.7 1450 50.0L1450 53.1C900 266.9 380 100.7 -10 196.7Z" fill="#8bdb7a"/><path d="M-10 196.7C380 100.5 900 266.7 1450 52.5L1450 55.6C900 267.8 380 101.6 -10 196.8Z" fill="#7dd46b"/><path d="M-10 196.8C380 101.4 900 267.6 1450 55.0L1450 58.1C900 268.8 380 102.5 -10 197.0Z" fill="#6ece5c"/><path d="M-10 196.9C380 102.3 900 268.5 1450 57.5L1450 60.6C900 269.7 380 103.4 -10 197.1Z" fill="#62c64f"/><path d="M-10 197.1C380 103.2 900 269.5 1450 60.0L1450 63.1C900 270.6 380 104.3 -10 197.2Z" fill="#5cbf4a"/><path d="M-10 197.2C380 104.1 900 270.4 1450 62.5L1450 65.6C900 271.6 380 105.2 -10 197.4Z" fill="#56b745"/><path d="M-10 197.3C380 105.0 900 271.3 1450 65.0L1450 68.1C900 272.5 380 106.1 -10 197.5Z" fill="#50af40"/><path d="M-10 197.5C380 105.9 900 272.3 1450 67.5L1450 70.6C900 273.4 380 107.0 -10 197.6Z" fill="#4aa73b"/><path d="M-10 197.6C380 106.8 900 273.2 1450 70.0L1450 73.1C900 274.4 380 107.9 -10 197.8Z" fill="#449f37"/><path d="M-10 197.7C380 107.7 900 274.1 1450 72.5L1450 75.6C900 275.3 380 108.8 -10 197.9Z" fill="#3e9732"/><path d="M-10 197.9C380 108.6 900 275.1 1450 75.0L1450 78.1C900 276.2 380 109.7 -10 198.0Z" fill="#38902d"/><path d="M-10 198.0C380 109.5 900 276.0 1450 77.5L1450 80.6C900 277.2 380 110.6 -10 198.2Z" fill="#328828"/><path d="M-10 198.1C380 110.4 900 276.9 1450 80.0L1450 83.1C900 278.1 380 111.5 -10 198.3Z" fill="#2c8023"/><path d="M-10 198.3C380 111.3 900 277.9 1450 82.5L1450 85.6C900 279.0 380 112.4 -10 198.4Z" fill="#26781e"/><path d="M-10 198.4C380 112.2 900 278.8 1450 85.0L1450 87.7C900 279.8 380 113.2 -10 198.5Z" fill="#c4f7b6"/><path d="M-10 198.5C380 113.0 900 279.6 1450 87.1L1450 89.8C900 280.6 380 113.9 -10 198.7Z" fill="#b6f0a7"/><path d="M-10 198.6C380 113.7 900 280.4 1450 89.2L1450 91.8C900 281.4 380 114.7 -10 198.8Z" fill="#a7e998"/><path d="M-10 198.7C380 114.5 900 281.1 1450 91.2L1450 93.9C900 282.1 380 115.4 -10 198.9Z" fill="#99e289"/><path d="M-10 198.8C380 115.2 900 281.9 1450 93.3L1450 96.0C900 282.9 380 116.2 -10 199.0Z" fill="#8bdb7a"/><path d="M-10 199.0C380 116.0 900 282.7 1450 95.4L1450 98.1C900 283.7 380 116.9 -10 199.1Z" fill="#7dd46b"/><path d="M-10 199.1C380 116.7 900 283.5 1450 97.5L1450 100.2C900 284.5 380 117.7 -10 199.2Z" fill="#6ece5c"/><path d="M-10 199.2C380 117.5 900 284.2 1450 99.6L1450 102.3C900 285.2 380 118.4 -10 199.3Z" fill="#62c64f"/><path d="M-10 199.3C380 118.2 900 285.0 1450 101.7L1450 104.4C900 286.0 380 119.2 -10 199.4Z" fill="#5cbf4a"/><path d="M-10 199.4C380 119.0 900 285.8 1450 103.8L1450 106.4C900 286.8 380 119.9 -10 199.5Z" fill="#56b745"/><path d="M-10 199.5C380 119.7 900 286.6 1450 105.8L1450 108.5C900 287.6 380 120.7 -10 199.7Z" fill="#50af40"/><path d="M-10 199.6C380 120.5 900 287.4 1450 107.9L1450 110.6C900 288.4 380 121.4 -10 199.8Z" fill="#4aa73b"/><path d="M-10 199.7C380 121.2 900 288.1 1450 110.0L1450 112.7C900 289.1 380 122.2 -10 199.9Z" fill="#449f37"/><path d="M-10 199.8C380 122.0 900 288.9 1450 112.1L1450 114.8C900 289.9 380 122.9 -10 200.0Z" fill="#3e9732"/><path d="M-10 200.0C380 122.7 900 289.7 1450 114.2L1450 116.8C900 290.7 380 123.7 -10 200.1Z" fill="#38902d"/><path d="M-10 200.1C380 123.5 900 290.5 1450 116.2L1450 118.9C900 291.5 380 124.4 -10 200.2Z" fill="#328828"/><path d="M-10 200.2C380 124.2 900 291.2 1450 118.3L1450 121.0C900 292.2 380 125.2 -10 200.3Z" fill="#2c8023"/><path d="M-10 200.3C380 125.0 900 292.0 1450 120.4L1450 123.1C900 293.0 380 125.9 -10 200.4Z" fill="#26781e"/><path d="M-10 200.4C380 125.7 900 292.8 1450 122.5L1450 125.0C900 293.7 380 126.6 -10 200.5Z" fill="#c4f7b6"/><path d="M-10 200.5C380 126.4 900 293.5 1450 124.4L1450 126.9C900 294.5 380 127.3 -10 200.6Z" fill="#b6f0a7"/><path d="M-10 200.6C380 127.1 900 294.2 1450 126.3L1450 128.9C900 295.2 380 128.0 -10 200.7Z" fill="#a7e998"/><path d="M-10 200.7C380 127.8 900 294.9 1450 128.2L1450 130.8C900 295.9 380 128.7 -10 200.8Z" fill="#99e289"/><path d="M-10 200.8C380 128.5 900 295.7 1450 130.2L1450 132.7C900 296.6 380 129.4 -10 200.9Z" fill="#8bdb7a"/><path d="M-10 200.9C380 129.2 900 296.4 1450 132.1L1450 134.6C900 297.3 380 130.1 -10 201.0Z" fill="#7dd46b"/><path d="M-10 201.0C380 129.8 900 297.1 1450 134.0L1450 136.5C900 298.0 380 130.7 -10 201.1Z" fill="#6ece5c"/><path d="M-10 201.1C380 130.5 900 297.8 1450 135.9L1450 138.4C900 298.7 380 131.4 -10 201.2Z" fill="#62c64f"/><path d="M-10 201.2C380 131.2 900 298.5 1450 137.8L1450 140.4C900 299.5 380 132.1 -10 201.4Z" fill="#5cbf4a"/><path d="M-10 201.3C380 131.9 900 299.2 1450 139.8L1450 142.3C900 300.2 380 132.8 -10 201.5Z" fill="#56b745"/><path d="M-10 201.4C380 132.6 900 300.0 1450 141.7L1450 144.2C900 300.9 380 133.5 -10 201.6Z" fill="#50af40"/><path d="M-10 201.5C380 133.3 900 300.7 1450 143.6L1450 146.1C900 301.6 380 134.2 -10 201.7Z" fill="#4aa73b"/><path d="M-10 201.6C380 134.0 900 301.4 1450 145.5L1450 148.0C900 302.3 380 134.9 -10 201.8Z" fill="#449f37"/><path d="M-10 201.7C380 134.7 900 302.1 1450 147.4L1450 149.9C900 303.0 380 135.6 -10 201.9Z" fill="#3e9732"/><path d="M-10 201.8C380 135.4 900 302.8 1450 149.3L1450 151.9C900 303.8 380 136.3 -10 202.0Z" fill="#38902d"/><path d="M-10 201.9C380 136.1 900 303.5 1450 151.2L1450 153.8C900 304.5 380 137.0 -10 202.1Z" fill="#328828"/><path d="M-10 202.0C380 136.7 900 304.2 1450 153.2L1450 155.7C900 305.2 380 137.6 -10 202.2Z" fill="#2c8023"/><path d="M-10 202.1C380 137.4 900 305.0 1450 155.1L1450 157.6C900 305.9 380 138.3 -10 202.3Z" fill="#26781e"/><path d="M-10 202.2C380 138.1 900 305.7 1450 157.0L1450 159.4C900 306.6 380 139.0 -10 202.4Z" fill="#c4f7b6"/><path d="M-10 202.3C380 138.8 900 306.4 1450 158.8L1450 161.3C900 307.3 380 139.7 -10 202.5Z" fill="#b6f0a7"/><path d="M-10 202.4C380 139.4 900 307.0 1450 160.7L1450 163.1C900 308.0 380 140.3 -10 202.6Z" fill="#a7e998"/><path d="M-10 202.5C380 140.1 900 307.7 1450 162.5L1450 164.9C900 308.6 380 141.0 -10 202.7Z" fill="#99e289"/><path d="M-10 202.6C380 140.8 900 308.4 1450 164.3L1450 166.8C900 309.3 380 141.6 -10 202.8Z" fill="#8bdb7a"/><path d="M-10 202.7C380 141.4 900 309.1 1450 166.2L1450 168.6C900 310.0 380 142.3 -10 202.9Z" fill="#7dd46b"/><path d="M-10 202.8C380 142.1 900 309.8 1450 168.0L1450 170.4C900 310.7 380 143.0 -10 203.0Z" fill="#6ece5c"/><path d="M-10 202.9C380 142.7 900 310.5 1450 169.8L1450 172.3C900 311.4 380 143.6 -10 203.1Z" fill="#62c64f"/><path d="M-10 203.0C380 143.4 900 311.2 1450 171.7L1450 174.1C900 312.1 380 144.3 -10 203.2Z" fill="#5cbf4a"/><path d="M-10 203.1C380 144.1 900 311.8 1450 173.5L1450 175.9C900 312.7 380 144.9 -10 203.2Z" fill="#56b745"/><path d="M-10 203.2C380 144.7 900 312.5 1450 175.3L1450 177.8C900 313.4 380 145.6 -10 203.3Z" fill="#50af40"/><path d="M-10 203.3C380 145.4 900 313.2 1450 177.2L1450 179.6C900 314.1 380 146.3 -10 203.4Z" fill="#4aa73b"/><path d="M-10 203.4C380 146.0 900 313.9 1450 179.0L1450 181.4C900 314.8 380 146.9 -10 203.5Z" fill="#449f37"/><path d="M-10 203.5C380 146.7 900 314.6 1450 180.8L1450 183.3C900 315.5 380 147.6 -10 203.6Z" fill="#3e9732"/><path d="M-10 203.6C380 147.4 900 315.3 1450 182.7L1450 185.1C900 316.2 380 148.2 -10 203.7Z" fill="#38902d"/><path d="M-10 203.7C380 148.0 900 315.9 1450 184.5L1450 186.9C900 316.9 380 148.9 -10 203.8Z" fill="#328828"/><path d="M-10 203.8C380 148.7 900 316.6 1450 186.3L1450 188.8C900 317.5 380 149.6 -10 203.9Z" fill="#2c8023"/><path d="M-10 203.9C380 149.3 900 317.3 1450 188.2L1450 190.0C900 318.0 380 150.0 -10 204.0Z" fill="#26781e"/><path d="M-10 204.0C380 150.0 900 318.0 1450 190.0L1450 330L-10 330Z" fill="#fff"/></svg>
+</header>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
+@media(max-width:600px){.three{grid-template-columns:minmax(0,1fr);gap:32px}}
+.first{padding-top:clamp(4px,1vw,16px)}
+</style>
+<main>
+<section class="first">
+<div class="wrap">
+<h2>Instagram feed</h2>
+<div class="three">
+<figure><button class="view" type="button"><img src="img/feed-1.webp" width="1440" height="1800" alt="Feed 1: Dynamic Lead Flow Live, Bill Pipes in front of a theater crowd"></button><figcaption><b>Feed 1</b><span>Announcement<br>1080 x 1350</span></figcaption></figure>
+<figure><button class="view" type="button"><img src="img/feed-2.webp" width="1440" height="1800" alt="Feed 2: Would you know what to say? A woman holds out a phone with a motivated seller calling"></button><figcaption><b>Feed 2</b><span>Incoming call<br>1080 x 1350</span></figcaption></figure>
+<figure><button class="view" type="button"><img src="img/feed-3.webp" width="1440" height="1800" alt="Feed 3: No Fluff No Replay, a laughing audience above the event details and Bill Pipes"></button><figcaption><b>Feed 3</b><span>In the room<br>1080 x 1350</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:clamp(18px,2.4vw,30px)}.head h2{margin:0}
+.head p{margin-top:8px}
+.step{display:flex;gap:10px;flex:none}
+.step button{width:52px;height:52px;border:2px solid #000;background:#fff;color:#000;font:700 20px/1 Montserrat,Arial,sans-serif;cursor:pointer}
+.step button:hover{background:var(--green)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(clamp(16px,4vw,48px),(100vw - 1240px)/2 + clamp(16px,4vw,48px));padding:0 max(clamp(16px,4vw,48px),(100vw - 1240px)/2 + clamp(16px,4vw,48px)) 14px;scrollbar-width:thin;scrollbar-color:var(--green) var(--line)}
+.strip figure{flex:0 0 clamp(250px,31vw,400px);scroll-snap-align:start}
+.strip .view{box-shadow:none}.strip .view:hover{transform:none}.strip :focus-visible{outline-offset:-5px;outline-color:#fff}
+.strip figcaption{padding-inline:2px 12px}
+@media(max-width:600px){.strip figure{flex-basis:76vw}.step{display:none}}
+</style>
+<section>
+<div class="wrap head">
+<div><h2>Instagram carousel</h2><p>Seven slides, one continuous scene. Swipe to follow it.</p></div>
+<div class="step"><button id="back" type="button" aria-label="Previous slide">←</button><button id="fwd" type="button" aria-label="Next slide">→</button></div>
+</div>
+<div class="strip" id="strip" tabindex="0" aria-label="Instagram carousel, seven slides">
+<figure><button class="view" type="button"><img loading="lazy" src="img/carousel-1.webp" width="1440" height="1800" alt="Carousel 1: Would you know what to say? A woman holds out a phone with a motivated seller calling"></button><figcaption><b>Carousel 1</b><span>The call</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/carousel-2.webp" width="1440" height="1800" alt="Carousel 2: Every lead is a different call: registration lead, request response, live transfer and motivated seller"></button><figcaption><b>Carousel 2</b><span>Four kinds of lead</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/carousel-3.webp" width="1440" height="1800" alt="Carousel 3: He knows what to say: Bill Pipes, America’s Top Real Estate Coach"></button><figcaption><b>Carousel 3</b><span>Bill Pipes</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/carousel-4.webp" width="1440" height="1800" alt="Carousel 4: Walk out with a real plan: scripts, follow up, CRM and AI, your 2027"></button><figcaption><b>Carousel 4</b><span>What you take home</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/carousel-5.webp" width="1440" height="1800" alt="Carousel 5: Get leads with $0 out of pocket, see how it works and who qualifies"></button><figcaption><b>Carousel 5</b><span>$0 out of pocket</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/carousel-6.webp" width="1440" height="1800" alt="Carousel 6: No Fluff, No Replay: live and in person only, free to attend, seats are limited"></button><figcaption><b>Carousel 6</b><span>In the room</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/carousel-7.webp" width="1440" height="1800" alt="Carousel 7: Dynamic Lead Flow Live, Tuesday January 12, 9:30 am PT, Promenade Playhouse, Hollywood"></button><figcaption><b>Carousel 7</b><span>Save your seat</span></figcaption></figure>
+</div>
+</section>
+
+<style>
+.even{display:flex;gap:clamp(14px,2.4vw,32px);align-items:flex-start}
+.even figure{flex:.5625 1 0}.even .sq{flex-grow:1}
+.tint{background:#EAF6E6}
+@media(max-width:600px){.even{flex-wrap:wrap;row-gap:32px}.even figure{flex:1 1 40%}.even .sq{flex-basis:100%}}
+</style>
+<section class="tint">
+<div class="wrap">
+<h2>Stories and square post</h2>
+<div class="even">
+<figure><button class="view" type="button"><img loading="lazy" src="img/story-1.webp" width="1440" height="2560" alt="Story 1: Dynamic Lead Flow Live, Bill Pipes in front of a theater crowd"></button><figcaption><b>Story 1</b><span>Announcement<br>1080 x 1920</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/story-2.webp" width="1440" height="2560" alt="Story 2: Would you know what to say? A woman holds out a phone with a motivated seller calling"></button><figcaption><b>Story 2</b><span>Incoming call<br>1080 x 1920</span></figcaption></figure>
+<figure class="sq"><button class="view" type="button"><img loading="lazy" src="img/square.webp" width="1440" height="1440" alt="Square post: Would you know what to say? The caller and Bill Pipes together above a ticket with the event details"></button><figcaption><b>Square</b><span>Incoming call with Bill Pipes<br>1080 x 1080</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section>
+<div class="wrap">
+<h2>Facebook</h2>
+<div class="two">
+<figure><button class="view" type="button"><img loading="lazy" src="img/facebook-1.webp" width="1800" height="942" alt="Facebook 1: Dynamic Lead Flow Live with Bill Pipes"></button><figcaption><b>Facebook 1</b><span>Announcement<br>1200 x 628</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/facebook-3.webp" width="1800" height="942" alt="Facebook 3: No Fluff No Replay, event details beside a laughing audience"></button><figcaption><b>Facebook 3</b><span>In the room<br>1200 x 628</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.pick{background:var(--green)}
+.pick h2{margin-bottom:10px}
+.pick .say{margin-bottom:clamp(18px,2.4vw,30px);font-size:clamp(17px,1.6vw,20px)}
+.pick figcaption{display:flex;gap:14px;align-items:center}
+.pick figcaption b{font-size:52px;line-height:1;letter-spacing:-.04em}
+.pick figcaption span{color:#000;font-size:17px}
+</style>
+<section class="pick">
+<div class="wrap">
+<h2>Facebook 2: choose A or B</h2>
+<p class="say">Same post, two layouts. Only one will run.</p>
+<div class="two">
+<figure><button class="view" type="button"><img loading="lazy" src="img/facebook-2a.webp" width="1800" height="942" alt="Facebook 2, option A: Would you know what to say? Bill Pipes in a small circle"></button><figcaption><b>A</b><span>Smaller Bill Pipes, larger time</span></figcaption></figure>
+<figure><button class="view" type="button"><img loading="lazy" src="img/facebook-2b.webp" width="1800" height="942" alt="Facebook 2, option B: Would you know what to say? Bill Pipes in a larger circle"></button><figcaption><b>B</b><span>Larger Bill Pipes, larger logo</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.caps .say{max-width:62ch;margin:-10px 0 clamp(20px,2.6vw,34px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,40px) clamp(24px,4vw,56px)}
+.cards article{display:grid;grid-template-columns:clamp(84px,11vw,132px) minmax(0,1fr);gap:clamp(14px,1.8vw,24px);align-items:start}
+.cards article>img{box-shadow:0 8px 20px rgb(8 32 6/.2)}
+h3{margin:0 0 6px;font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.cap p+p,.end p+p{margin-top:10px}.cap p:first-child{font-weight:700}
+.copy{margin-top:14px;min-height:44px;padding:0 16px;border:2px solid #000;background:none;color:#000;font:700 15px/1 Montserrat,Arial,sans-serif;cursor:pointer}
+.copy:hover{background:var(--green)}
+.ends{margin-top:clamp(32px,4vw,56px);background:#fff;padding:clamp(20px,3vw,36px)}
+.ends h3{font-size:clamp(21px,2.2vw,26px);margin-bottom:16px}
+.ends h4{margin:0 0 8px;font-size:16px;color:var(--deep)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}
+.end{overflow-wrap:anywhere}
+@media(max-width:680px){.cards,.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tint caps">
+<div class="wrap">
+<h2>Captions</h2>
+<p class="say">One for each post. Stories run without a caption.</p>
+<div class="cards">
+<article data-end="instagram"><img loading="lazy" src="img/feed-1.webp" alt="" width="1440" height="1800"><div><h3>Feed 1</h3><div class="cap"><p>Dynamic Lead Flow Live is coming to Hollywood.</p><p>Spend the morning with Bill Pipes, America’s Top Real Estate Coach, and learn how to turn the leads you have into real conversations.</p></div><button class="copy" type="button">Copy full caption</button></div></article>
+<article data-end="instagram"><img loading="lazy" src="img/feed-2.webp" alt="" width="1440" height="1800"><div><h3>Feed 2</h3><div class="cap"><p>A motivated seller is calling. Would you know what to say?</p><p>Bill Pipes will walk you through the conversation that can turn that call into a listing appointment.</p></div><button class="copy" type="button">Copy full caption</button></div></article>
+<article data-end="instagram"><img loading="lazy" src="img/feed-3.webp" alt="" width="1440" height="1800"><div><h3>Feed 3</h3><div class="cap"><p>No fluff. No replay. You have to be in the room.</p><p>Three hours on scripts, follow up and lead conversion with Bill Pipes, America’s Top Real Estate Coach. Bring a notebook and your last 90 days of numbers.</p></div><button class="copy" type="button">Copy full caption</button></div></article>
+<article data-end="instagram"><img loading="lazy" src="img/carousel-1.webp" alt="" width="1440" height="1800"><div><h3>Carousel</h3><div class="cap"><p>Every lead is a different call. Swipe to see why.</p><p>A registration lead, a request for help, a live transfer and a motivated seller all need a different conversation. Bill Pipes will show you how to handle each one, and you will see how leads with $0 out of pocket work and who qualifies.</p></div><button class="copy" type="button">Copy full caption</button></div></article>
+<article data-end="instagram"><img loading="lazy" src="img/square.webp" alt="" width="1440" height="1800"><div><h3>Square</h3><div class="cap"><p>The phone rings. Bill Pipes knows what to say next.</p><p>Come learn it live. One morning on the scripts and follow up that help you convert the leads you already have.</p></div><button class="copy" type="button">Copy full caption</button></div></article>
+<article data-end="facebook"><img loading="lazy" src="img/facebook-1.webp" alt="" width="1440" height="1800"><div><h3>Facebook 1</h3><div class="cap"><p>Dynamic Lead Flow Live is coming to Hollywood.</p><p>Join Bill Pipes, America’s Top Real Estate Coach, for a morning on lead conversion, follow up and referrals. It is open to agents and team leaders, and you do not need to switch brokerages to attend.</p></div><button class="copy" type="button">Copy full caption</button></div></article>
+<article data-end="facebook"><img loading="lazy" src="img/facebook-2a.webp" alt="" width="1440" height="1800"><div><h3>Facebook 2</h3><div class="cap"><p>A motivated seller is on the line. Would you know what to say?</p><p>Find out live with Bill Pipes. You will leave with scripts, a stronger follow up plan and clear next steps for 2027.</p></div><button class="copy" type="button">Copy full caption</button></div></article>
+<article data-end="facebook"><img loading="lazy" src="img/facebook-3.webp" alt="" width="1440" height="1800"><div><h3>Facebook 3</h3><div class="cap"><p>No fluff and no replay. This one only happens in the room.</p><p>Learn how each type of lead works and what to say when it comes in, with Bill Pipes, America’s Top Real Estate Coach.</p></div><button class="copy" type="button">Copy full caption</button></div></article>
+</div>
+<div class="ends">
+<h3>Every caption ends with this</h3>
+<div class="pair">
+<div><h4>On Instagram</h4><div class="end" id="end-instagram">
+<p>Tuesday, January 12<br>9:30 am to 12:30 pm PT<br>Promenade Playhouse<br>1524 N. Highland Ave., Hollywood, CA 90028</p>
+<p>Free to attend. Seats are limited.<br>Save your seat at the link in bio.</p>
+<p>LPT Realty, Lic #02248983</p>
+<p>#DynamicLeadFlowLive #BigBlockSelect #LPTRealty #RealEstateAgents #RealEstateCoaching</p>
+</div></div>
+<div><h4>On Facebook</h4><div class="end" id="end-facebook">
+<p>Tuesday, January 12<br>9:30 am to 12:30 pm PT<br>Promenade Playhouse<br>1524 N. Highland Ave., Hollywood, CA 90028</p>
+<p>Free to attend. Seats are limited.<br>Save your seat: joinbigblockselect.com/live-event</p>
+<p>LPT Realty, Lic #02248983</p>
+</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.close{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+dt,dd{margin:0;padding-block:13px;border-top:1px solid var(--line)}
+dt{color:var(--muted);padding-right:clamp(18px,3vw,40px)}dd{font-weight:700}
+dd small{display:block;font-size:15px;font-weight:500;color:var(--muted)}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:16px;font-size:19px;line-height:1.4}
+ol b{display:block;font-weight:700}
+footer{padding-block:0 clamp(36px,5vw,64px)}
+@media(max-width:760px){.close{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+<div class="wrap close">
+<div>
+<h2>Event details to confirm</h2>
+<dl>
+<dt>Event</dt><dd>Dynamic Lead Flow Live</dd>
+<dt>Date</dt><dd>Tuesday, January 12, 2027</dd>
+<dt>Time</dt><dd>9:30 am to 12:30 pm PT<small>Graphics say 9:30 am PT</small></dd>
+<dt>Place</dt><dd>Promenade Playhouse<br>1524 N. Highland Ave., Hollywood, CA 90028<small>The street address is on carousel slide 7 and in every caption</small></dd>
+<dt>Speaker</dt><dd>Bill Pipes<br>America’s Top Real Estate Coach</dd>
+<dt>Offer</dt><dd>Free to attend, limited seats<br>Leads with $0 out of pocket for those who qualify<small>On the carousel and in the captions, taken from the event page</small></dd>
+<dt>License</dt><dd>LPT Realty, Lic #02248983<small>In every caption, not on the graphics</small></dd>
+</dl>
+</div>
+<div>
+<h2>Your sign off</h2>
+<ol>
+<li><b>Approve the graphics and captions</b>Or name the piece and the change, such as “Feed 2, larger date.”</li>
+<li><b>Choose A or B for Facebook 2</b></li>
+<li><b>Confirm the event details</b></li>
+</ol>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><svg class="logo" role="img" aria-label="Big Block, LPT Realty" width="230" height="31" viewBox="78.51 107.52 2347.41 319.56"><path d="M193.84 386.8L78.96 386.8L78.96 272.43L193.84 272.43Z" fill="#59BA48"/><path d="M193.84 146.28L193.84 196.74L144 196.74C139.36 196.74 143.14 182.62 143.24 179.16C143.55 168.14 143.29 157.12 141.47 146.28ZM193.84 208.51L193.84 258.97L141.47 258.97C140.49 256.62 143.16 253.93 143.16 253.08L143.16 208.51ZM129.64 196.74L78.96 196.74L78.96 146.28L129.64 146.28ZM258.04 196.74L207.36 196.74L207.36 146.28L258.04 146.28ZM320.55 196.74L269.87 196.74L269.87 146.28L320.55 146.28ZM129.64 258.97L78.96 258.97L78.96 208.51L129.64 208.51ZM258.04 258.97L207.36 258.97L207.36 208.51L258.04 208.51ZM320.55 258.97L269.87 258.97L269.87 208.51L320.55 208.51ZM258.04 322.89L207.36 322.89L207.36 272.43L258.04 272.43ZM320.55 322.89L269.87 322.89L269.87 272.43L320.55 272.43ZM258.04 386.8L207.36 386.8L207.36 336.34L258.04 336.34ZM320.55 386.8L269.87 386.8L269.87 336.34L320.55 336.34Z" fill="#000"/><path d="M1849.71 151.38C1850.62 152.03 1838.02 164.88 1838.02 170.31L1838.02 256.22L1897.27 176.73C1903.36 165.89 1892.77 159.34 1887.74 151.38L1966.72 151.38L1891.41 246L1981.34 384.36L1912.61 384.36C1906.88 384.36 1887.7 366.42 1883.53 360.88L1838.02 282.43L1838.02 365.43C1838.02 370.62 1847.11 379.64 1849.71 384.36L1761.96 384.36C1767.07 374.55 1772.38 365.14 1773.67 353.79C1776.82 326.08 1777.31 189.57 1770.58 167.55C1768.73 161.53 1764.38 157.03 1761.96 151.38Z" fill="#59BA48"/><path d="M840.56 151.38L840.56 197.98C794.99 169.64 739.99 170.05 725 229.99C711.13 285.43 729.78 367.92 802.54 352.32L802.54 289.71C802.54 283.85 794.57 270.35 790.83 264.96L861.04 264.96L861.04 378.53C756.79 415.38 630.91 369.52 657.15 241.07C675.14 152.97 761.62 130.43 840.56 151.38" fill="#000"/><path d="M1723.91 197.97C1676.53 167.01 1610.6 175.36 1604.04 240.23C1593.16 347.89 1662.32 377.75 1753.17 334.86C1754.71 336.48 1742.25 376.13 1740.8 377.84C1731.29 389.11 1662.28 391.59 1646.47 390.13C1504.74 377.11 1497.12 171.69 1635.48 146.31C1663.16 141.23 1692.46 144.07 1719.75 151.18ZM1179.87 151.38C1176.13 156.77 1168.17 170.27 1168.17 176.13L1168.17 346.5C1186.31 348.79 1206.91 351.37 1225.22 349.42C1238.21 348.03 1244.68 341.82 1255.91 337.78L1244.22 384.36L1092.12 384.36C1099.02 374.91 1102.8 368.8 1103.96 356.84C1106.31 332.77 1106.41 176.12 1100.23 162.23C1098.23 157.73 1093.63 155.69 1092.12 151.38Z" fill="#59BA48"/><path d="M629.95 151.38C622.3 160.56 619.26 163.63 618.12 176C615.82 200.75 615.52 359.32 621.84 373.51C623.84 378 628.44 380.05 629.95 384.36L542.2 384.36C547.3 374.55 552.62 365.14 553.91 353.79C557.06 326.08 557.55 189.56 550.82 167.55C548.97 161.53 544.62 157.02 542.2 151.38Z" fill="#000"/><path d="M1368 349.95C1305.8 326.47 1303.82 189.95 1375.18 181.24C1471.06 169.53 1473.39 389.73 1368 349.95M1381.21 143.36C1220.98 148.06 1213.35 376.29 1362.73 390.13C1559.96 408.41 1564 138 1381.21 143.36M1008.72 331.9C1000.48 354.5 983.74 351.45 963.41 346.5L963.41 270.78C1004.12 263.18 1021.43 296.98 1008.72 331.9M963.41 187.78C963.41 181.39 989.4 179.81 994.3 194.89C1001.89 218.25 990.73 244.78 963.41 241.66ZM1027.77 253.28C1032.99 245.77 1041.53 244.5 1048.37 237.41C1076.72 208.02 1056.33 157.79 1017.53 151.38L887.36 151.38C888.88 155.69 893.48 157.73 895.48 162.23C901.66 176.12 901.55 332.77 899.21 356.84C898.04 368.8 894.27 374.91 887.36 384.36L1011.68 384.36C1013.91 384.36 1034.02 377.05 1037.64 375.26C1089.62 349.53 1090.12 262.3 1027.77 253.28" fill="#59BA48"/><path d="M455.93 334.87C446.12 356.85 413.5 350.55 413.5 345.04L413.5 270.78C454.16 262.86 470.71 301.71 455.93 334.87M413.5 183.41C459.55 176.3 454.91 245.51 413.5 241.66ZM474.93 253.28C484.61 243.38 497.83 239.62 504.76 226.22C521.22 194.43 499.25 156.29 464.69 151.38C426.7 145.99 376.77 155.39 337.45 151.38C339.87 157.03 344.21 161.53 346.06 167.55C352.8 189.57 352.3 326.08 349.16 353.79C347.86 365.14 342.55 374.55 337.45 384.36L458.84 384.36C468.3 384.36 496.75 370.07 504.29 362.63C539.4 328 528.52 258.46 474.93 253.28" fill="#000"/><path d="M0 0L0 -236.91" fill="none" stroke="#000" stroke-width="4.0" transform="matrix(0.998412, 0, 0, -0.998412, 2042.523346, 148.884342)"/><path d="M2266.25 120.92C2185.63 120.92 2120.01 186.52 2120.01 267.16C2120.01 347.81 2185.61 413.41 2266.25 413.41C2346.9 413.41 2412.5 347.81 2412.5 267.16C2412.5 186.52 2346.9 120.92 2266.25 120.92M2266.25 426.8C2178.24 426.8 2106.61 355.18 2106.61 267.16C2106.61 179.15 2178.24 107.5 2266.25 107.5C2354.27 107.5 2425.92 179.12 2425.92 267.16C2425.92 355.21 2354.3 426.8 2266.25 426.8" fill="#000"/><path d="M2162.4 191.55L2181.12 191.55L2181.12 291.8C2181.12 295.14 2181.96 297.77 2183.68 299.69C2185.4 301.58 2187.76 302.54 2190.82 302.54C2193.88 302.54 2193.5 302.3 2195.16 301.84C2196.79 301.38 2198.36 300.85 2199.84 300.27L2202.55 315.14C2199.84 316.43 2196.58 317.42 2192.86 318.18C2189.1 318.93 2185.78 319.31 2182.81 319.31C2176.35 319.31 2171.34 317.54 2167.76 313.95C2164.18 310.37 2162.4 305.3 2162.4 298.73ZM2264.68 303.41C2268.64 303.41 2272.25 302.54 2275.48 300.82C2278.71 299.07 2281.48 296.77 2283.81 293.89C2286.14 291.01 2287.91 287.72 2289.17 284.02C2290.42 280.32 2291.03 276.51 2291.03 272.58C2291.03 268.65 2290.33 264.48 2288.91 260.82C2287.48 257.12 2285.56 253.89 2283.11 251.12C2280.67 248.36 2277.75 246.17 2274.35 244.54C2270.94 242.94 2267.24 242.12 2263.29 242.12C2259.32 242.12 2258.39 242.59 2255.8 243.52C2253.18 244.45 2250.77 245.71 2248.49 247.34C2246.22 248.97 2244.24 250.83 2242.52 252.96C2240.81 255.08 2239.64 257.44 2238.95 259.97L2238.95 283.7C2240.08 286.47 2241.57 289.06 2243.37 291.5C2245.18 293.92 2247.18 296.02 2249.39 297.73C2251.61 299.48 2254.03 300.85 2256.62 301.9C2259.3 302.89 2261.95 303.41 2264.68 303.41M2270.8 319.69C2263.66 319.69 2257.34 317.94 2251.9 314.51C2246.46 311.04 2242.15 306.53 2238.97 301L2238.97 354.86L2220.25 354.86L2220.25 227.39L2236.76 227.39L2236.76 243.67C2240.17 238.25 2244.56 233.91 2249.95 230.68C2255.34 227.45 2261.42 225.82 2268.23 225.82C2275.05 225.82 2279.97 227.1 2285.09 229.63C2290.19 232.17 2294.61 235.57 2298.37 239.86C2302.12 244.13 2305.04 249.08 2307.13 254.73C2309.23 260.38 2310.28 266.32 2310.28 272.58C2310.28 278.84 2309.32 285.3 2307.39 291.01C2305.47 296.71 2302.73 301.7 2299.21 305.89C2295.69 310.11 2291.53 313.46 2286.69 315.93C2281.89 318.44 2276.59 319.69 2270.8 319.69M2375.44 313.28C2373.05 314.45 2369.76 315.73 2365.57 317.18C2361.38 318.64 2356.89 319.34 2352.12 319.34C2347.34 319.34 2346.38 318.93 2343.79 318.12C2341.17 317.3 2338.87 316.11 2336.89 314.48C2334.91 312.88 2333.34 310.75 2332.2 308.16C2331.07 305.57 2330.51 302.42 2330.51 298.73L2330.51 242.1L2318.78 242.1L2318.78 227.36L2330.51 227.36L2330.51 197.61L2349.23 197.61L2349.23 227.39L2368.65 227.39L2368.65 242.12L2349.26 242.12L2349.26 292.67C2349.5 295.9 2350.48 298.23 2352.23 299.69C2353.98 301.14 2356.16 301.84 2358.78 301.84C2361.4 301.84 2363.88 301.38 2366.27 300.45C2368.65 299.51 2370.4 298.78 2371.54 298.2Z" fill="#59BA48"/><path d="M2267.45 340.48C2265.96 340.54 2264.62 340.88 2263.46 341.52C2262.29 342.2 2261.48 343.12 2260.98 344.32L2260.98 355.76L2257.11 355.76L2257.11 337.1L2260.7 337.1L2260.7 341.29C2261.33 340.01 2262.15 338.96 2263.17 338.21C2264.19 337.42 2265.29 337.01 2266.46 336.93L2267.45 336.93ZM2283.93 344.99C2283.87 344.2 2283.66 343.48 2283.34 342.8C2283.02 342.14 2282.62 341.58 2282.12 341.12C2281.62 340.65 2281.04 340.3 2280.4 340.04C2279.77 339.78 2279.07 339.63 2278.34 339.63C2277.61 339.63 2276.94 339.78 2276.27 340.04C2275.63 340.3 2275.05 340.65 2274.55 341.12C2274.06 341.58 2273.68 342.14 2273.36 342.8C2273.07 343.48 2272.86 344.2 2272.8 344.99ZM2278.37 356.11C2276.94 356.11 2275.63 355.85 2274.46 355.36C2273.3 354.83 2272.28 354.13 2271.46 353.26C2270.62 352.39 2269.98 351.37 2269.54 350.17C2269.08 349.01 2268.88 347.75 2268.88 346.47C2268.88 345.2 2269.11 343.91 2269.54 342.75C2270.01 341.58 2270.65 340.54 2271.46 339.63C2272.28 338.73 2273.3 338.03 2274.46 337.54C2275.63 337.01 2276.94 336.78 2278.39 336.78C2279.85 336.78 2281.1 337.04 2282.27 337.57C2283.43 338.09 2284.42 338.79 2285.24 339.66C2286.05 340.54 2286.69 341.55 2287.13 342.69C2287.57 343.86 2287.77 345.05 2287.77 346.3L2287.77 347.12C2287.77 347.38 2287.71 347.58 2287.71 347.73L2273.01 347.73C2273.07 348.57 2273.27 349.3 2273.59 349.97C2273.91 350.64 2274.32 351.22 2274.81 351.71C2275.31 352.21 2275.89 352.59 2276.53 352.85C2277.17 353.11 2277.84 353.26 2278.54 353.26C2279.24 353.26 2279.56 353.2 2280.05 353.05C2280.55 352.91 2281.02 352.73 2281.45 352.47C2281.86 352.21 2282.24 351.92 2282.59 351.57C2282.91 351.22 2283.17 350.81 2283.34 350.38L2286.63 351.34C2285.99 352.73 2284.95 353.9 2283.49 354.77C2282.04 355.68 2280.32 356.11 2278.39 356.11ZM2297.55 353.23C2298.48 353.23 2299.39 353.05 2300.2 352.71C2301.05 352.36 2301.69 351.89 2302.15 351.25C2302.65 350.81 2302.88 350.38 2302.88 349.88L2302.88 347.41C2302.21 347.14 2301.54 346.94 2300.79 346.79C2300.06 346.65 2299.33 346.59 2298.63 346.59C2297.26 346.59 2296.12 346.88 2295.25 347.49C2294.38 348.11 2293.94 348.89 2293.94 349.91C2293.94 350.93 2294.29 351.63 2294.96 352.24C2295.63 352.91 2296.5 353.23 2297.55 353.23M2296.5 356.11C2295.6 356.11 2294.79 355.96 2294.03 355.68C2293.27 355.38 2292.6 354.98 2292.05 354.45C2291.5 353.93 2291.06 353.32 2290.74 352.59C2290.42 351.86 2290.27 351.11 2290.27 350.26C2290.27 349.41 2290.45 348.57 2290.83 347.87C2291.21 347.17 2291.73 346.53 2292.43 346.01C2293.13 345.48 2293.94 345.08 2294.88 344.79C2295.84 344.5 2296.88 344.35 2298.02 344.35C2299.16 344.35 2299.74 344.44 2300.58 344.58C2301.43 344.73 2302.18 344.93 2302.85 345.19L2302.85 343.91C2302.85 342.54 2302.47 341.47 2301.69 340.68C2300.9 339.89 2299.79 339.52 2298.34 339.52C2296.88 339.52 2296.39 339.69 2295.46 340.07C2294.5 340.45 2293.54 340.97 2292.52 341.67L2291.32 339.17C2293.68 337.54 2296.12 336.75 2298.69 336.75C2301.25 336.75 2303.17 337.42 2304.57 338.73C2305.97 340.04 2306.66 341.93 2306.66 344.38L2306.66 351.13C2306.66 351.98 2307.02 352.38 2307.68 352.41L2307.68 355.76C2307.3 355.82 2306.98 355.88 2306.72 355.91L2305.94 355.91C2305.18 355.91 2304.6 355.7 2304.19 355.32C2303.78 354.95 2303.52 354.45 2303.43 353.87L2303.32 352.68C2302.5 353.78 2301.48 354.6 2300.29 355.21C2299.16 355.79 2297.88 356.08 2296.5 356.08ZM2312.14 329.68L2316.01 329.68L2316.01 350.35C2316.01 351.05 2316.19 351.57 2316.54 351.98C2316.89 352.39 2317.38 352.56 2318.02 352.56C2318.66 352.56 2318.57 352.5 2318.93 352.41C2319.27 352.33 2319.59 352.21 2319.88 352.09L2320.44 355.18C2319.88 355.44 2319.21 355.64 2318.43 355.79C2317.64 355.94 2316.97 356.02 2316.36 356.02C2315.02 356.02 2314 355.64 2313.25 354.92C2312.52 354.19 2312.14 353.14 2312.14 351.77ZM2333.57 354.8C2333.07 355.04 2332.4 355.3 2331.53 355.62C2330.66 355.91 2329.75 356.05 2328.77 356.05C2327.77 356.05 2327.57 355.96 2327.05 355.79C2326.49 355.62 2326.03 355.38 2325.62 355.04C2325.21 354.68 2324.89 354.28 2324.66 353.72C2324.43 353.2 2324.31 352.53 2324.31 351.77L2324.31 340.1L2321.89 340.1L2321.89 337.07L2324.31 337.07L2324.31 330.93L2328.18 330.93L2328.18 337.07L2332.17 337.07L2332.17 340.1L2328.18 340.1L2328.18 350.52C2328.24 351.19 2328.45 351.66 2328.79 351.98C2329.14 352.27 2329.61 352.41 2330.13 352.41C2330.66 352.41 2331.18 352.33 2331.68 352.12C2332.17 351.92 2332.52 351.77 2332.75 351.66ZM2337.59 360.13C2337.94 360.19 2338.29 360.28 2338.64 360.3C2338.98 360.36 2339.25 360.36 2339.45 360.36C2339.74 360.36 2340 360.3 2340.24 360.16C2340.47 360.01 2340.7 359.81 2340.93 359.46C2341.17 359.14 2341.4 358.64 2341.66 358.06C2341.89 357.45 2342.19 356.66 2342.51 355.73L2334.96 337.07L2338.93 337.07L2344.6 352.3L2349.67 337.07L2353.31 337.07L2344.98 360.07C2344.6 361.15 2343.96 362.05 2343.03 362.78C2342.1 363.51 2340.93 363.86 2339.48 363.86C2338.02 363.86 2338.9 363.86 2338.61 363.8C2338.32 363.8 2337.96 363.68 2337.59 363.57Z" fill="#000"/></svg></div></footer>
+
+<style>
+dialog{width:100vw;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b160a;color:#fff}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog::backdrop{background:#0b160a}
+#big{width:100%;height:100%;object-fit:contain;padding:clamp(10px,2vw,28px)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px clamp(12px,3vw,28px) max(14px,env(safe-area-inset-bottom))}
+#name{flex:1;font-weight:700;line-height:1.3}
+.bar button{min-width:48px;height:48px;padding:0 16px;border:2px solid #fff;background:none;color:#fff;font:700 16px/1 Montserrat,Arial,sans-serif;cursor:pointer}
+.bar button:hover{background:var(--green);border-color:var(--green);color:#000}
+dialog :focus-visible{outline-color:var(--green)}
+</style>
+<dialog id="box" aria-label="Graphic at full size">
+<img id="big" alt="">
+<div class="bar"><span id="name" aria-live="polite"></span><button id="prev" type="button" aria-label="Previous graphic">←</button><button id="next" type="button" aria-label="Next graphic">→</button><button id="shut" type="button">Close</button></div>
+</dialog>
+<script>
+{
+const box=document.getElementById('box'),big=document.getElementById('big'),name=document.getElementById('name');
+const all=[...document.querySelectorAll('.view')];let at=0;
+const label=b=>{const c=b.parentElement.querySelector('figcaption'),t=c.querySelector('b').textContent;return t.length===1?'Facebook 2, option '+t:t};
+const show=i=>{at=(i+all.length)%all.length;const m=all[at].querySelector('img');big.src=m.src;big.alt=m.alt;name.textContent=label(all[at])};
+all.forEach((b,i)=>b.addEventListener('click',()=>{show(i);box.showModal()}));
+document.getElementById('prev').addEventListener('click',()=>show(at-1));
+document.getElementById('next').addEventListener('click',()=>show(at+1));
+document.getElementById('shut').addEventListener('click',()=>box.close());
+big.addEventListener('click',()=>box.close());
+box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+const plain=n=>[...n.querySelectorAll('p')].map(p=>p.innerHTML.split(/<br>/i).map(t=>{const d=document.createElement('i');d.innerHTML=t;return d.textContent.trim()}).join('\n')).join('\n\n');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const a=b.closest('article'),t=plain(a.querySelector('.cap'))+'\n\n'+plain(document.getElementById('end-'+a.dataset.end));try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked, select the text'}setTimeout(()=>b.textContent='Copy full caption',2200)}));
+const strip=document.getElementById('strip'),go=d=>strip.scrollBy({left:d*strip.firstElementChild.offsetWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.getElementById('back').addEventListener('click',()=>go(-1));
+document.getElementById('fwd').addEventListener('click',()=>go(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
+box.addEventListener('close',()=>all[at].focus({preventScroll:true}));
+}
+</script>
+</body>
+</html>
