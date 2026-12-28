@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Listing Power cover presentation</title>
+<meta name="claude:search" content="A client presentation of the Listing Power anniversary book cover in cream and charcoal, a fine serif, hairline rules. A live 3D paperback stands before a lit house and pool at dusk; viewers drag it or jump to the front, spine and back. Below are the idea, details that zoom in, the full flat cover, small sizes and uses for the 3D model. Also called a cover reveal or design proposal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{color-scheme:light;--cream:#fbf6ec;--deep:#edeae0;--ink:#2b2a25;--warm:#6e6c64;--char:#0c1115;--rule:rgba(43,42,37,.25);--strong:rgba(43,42,37,.6);--dark:rgba(255,255,255,.22);--soft:rgba(255,255,255,.8);
+ --serif:'Cormorant Garamond',Georgia,serif;--sans:Archivo,'Helvetica Neue',Arial,sans-serif;--side:max(5vw,24px)}
+*{box-sizing:border-box;min-width:0;font-variant-numeric:lining-nums!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(60px,8.4vw,128px);line-height:.95;letter-spacing:-.01em}h2{font-size:clamp(42px,5vw,68px);line-height:1.06}h3{font-size:30px;line-height:1.2}
+p{margin:0;max-width:48ch;text-wrap:pretty}img{display:block;max-width:100%;height:auto}
+.tag,nav a,button{font:400 12px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.tag{color:var(--warm);margin-bottom:26px;max-width:none}.on .tag{color:#a4abb2}
+.on{background:var(--char);color:#fff}.on p{color:var(--soft)}
+.band{padding:clamp(80px,9vw,136px) var(--side)}.in{max-width:1240px;margin:auto}
+button{min-height:48px;padding:0 24px;border:1px solid var(--strong);border-radius:0;background:none;color:inherit;cursor:pointer;transition:opacity .3s ease-out}
+button:hover,a:hover{opacity:.7}.on button{border-color:rgba(255,255,255,.6)}
+:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;background:var(--char);color:#fff}
+#house{position:absolute;left:0;bottom:0;width:100%;height:125%;max-width:none;object-fit:cover;object-position:30% 100%}
+#top::before,#top::after{content:"";position:absolute;inset:0;pointer-events:none}
+#top::before{z-index:1;background:linear-gradient(rgba(12,17,21,.6),rgba(12,17,21,0) 30%),radial-gradient(ellipse var(--glow,34vw 62% at 75% 42%),rgba(12,17,21,.3),rgba(12,17,21,.7))}
+#top::after{z-index:3;background:linear-gradient(rgba(12,17,21,0) 66%,rgba(12,17,21,.9))}
+#top header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:flex-end;padding:26px var(--side)}
+#top nav{display:flex;gap:30px}#top nav a{color:#fff;text-decoration:none;padding:12px 0;font-size:11.5px;transition:opacity .3s ease-out}
+#stage{position:absolute;z-index:2;inset:0 0 0 50%}
+#view{position:absolute;inset:0;touch-action:pan-y;cursor:grab}#view.held{cursor:grabbing}#view canvas{display:block}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}#msg img{max-height:62vh;margin:auto}
+#say{position:absolute;z-index:4;left:var(--side);bottom:40px;pointer-events:none}#say .tag{color:#fff;margin:0 0 14px}
+#turn{display:flex;width:max-content;max-width:100%;margin-top:28px;border:1px solid rgba(255,255,255,.5);background:var(--char);pointer-events:auto}
+#turn button{padding:0 20px;border:0;letter-spacing:.16em}#turn button+button{border-left:1px solid var(--dark)}#turn #spin{background:#fff;color:var(--ink);min-width:112px}#turn button:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:1000px){#view canvas{-webkit-mask-image:linear-gradient(to right,transparent,#000 16%);mask-image:linear-gradient(to right,transparent,#000 16%)}}
+@media(max-width:999px){h1{font-size:clamp(58px,13.4vw,116px)}#top{height:min(100svh,980px)}#top{--glow:72vw 48% at 50% 38%}#top header{display:none}#stage{inset:28px 0 96px}#house{object-position:38% 100%}#top::after{background:linear-gradient(rgba(12,17,21,0) 58%,rgba(12,17,21,.92) 84%)}#say{right:var(--side);bottom:26px}#say .tag{margin-bottom:8px}#turn{margin-top:20px}}
+@media(max-width:480px){#say .tag{font-size:11px;letter-spacing:.14em}#turn{width:100%}#turn button{flex:1 1 auto;padding:0 8px;letter-spacing:.08em}#turn #spin{min-width:84px}}
+</style>
+<section id="top">
+  <img id="house" src="house.jpg" alt="A modern house at dusk with its lights on, reflected in a pool">
+  <header><nav aria-label="Sections"><a href="#idea">The idea</a><a href="#cover">Full cover</a><a href="#small">Small sizes</a><a href="#model">3D model</a></nav></header>
+  <div id="stage">
+    <div id="view" tabindex="0" role="img" aria-label="3D model of the Listing Power paperback. Use the left and right arrow keys to turn it."></div>
+    <div id="msg">Loading the 3D book</div>
+  </div>
+  <div id="say">
+    <p class="tag">Cover presentation · Drag to turn</p>
+    <h1>Listing <em>Power</em></h1>
+    <div id="turn" role="group" aria-label="Turn the book"><button id="front">Front</button><button id="spine">Spine</button><button id="back">Back</button><button id="spin">Pause</button></div>
+  </div>
+</section>
+
+<style>
+#idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#plate{background:var(--deep);display:grid;place-items:center;padding:clamp(48px,6vw,96px) var(--side)}
+#zoom{aspect-ratio:550/850;width:min(100%,500px);overflow:hidden;background:#000}
+#zoom img{width:100%;height:100%;transform-origin:0 0;transition:transform .5s ease-out}
+#why{align-self:center;padding:clamp(56px,6vw,96px) var(--side) clamp(56px,6vw,96px) clamp(28px,6vw,96px);max-width:780px}
+#list{margin-top:40px;border-bottom:1px solid var(--rule)}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;width:100%;text-align:left;padding:16px 0 18px;border:0;border-top:1px solid var(--rule);letter-spacing:0;text-transform:none}
+#list b{font:400 27px/1.2 var(--serif)}#list span{grid-row:2;font-weight:300;font-size:16px;line-height:1.6;color:var(--warm);max-width:46ch;margin-top:4px;text-wrap:pretty}
+#list button::after{content:"View";grid-area:1/2;align-self:center;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--warm)}
+#list [aria-pressed=true]{border-top-color:var(--ink)}#list [aria-pressed=true] b{font-style:italic}#list [aria-pressed=true] span{color:var(--ink)}#list [aria-pressed=true]::after{content:"Close";color:var(--ink)}
+@media(max-width:899px){#idea{grid-template-columns:minmax(0,1fr)}#zoom{width:min(100%,380px)}#why{padding-inline:var(--side);max-width:none}}
+</style>
+<section id="idea">
+  <div id="plate"><div id="zoom"><img id="pic" src="front.jpg" alt="Front cover of Listing Power, with a small roof over the subtitle, a lit modern house at dusk, a gold ten-year badge and Robert Palmer"></div></div>
+  <div id="why">
+    <p class="tag">The idea</p>
+    <h2>One small roof says <em>real estate</em>.</h2>
+    <p style="margin-top:24px">The title alone leaves the subject open. A single roofline over the subtitle settles it.</p>
+    <div id="list"></div>
+  </div>
+</section>
+
+<style>
+#cover .wrap{width:100%;margin-top:clamp(36px,4vw,60px);outline:1px solid var(--dark)}
+#cover .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin:44px 0 44px}
+#cover h3{margin-bottom:8px}
+#hues{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin-top:clamp(64px,7vw,96px);padding-top:28px;border-top:1px solid var(--dark);font-size:14px;line-height:1.5;color:var(--soft)}
+#hues i{display:block;height:clamp(56px,7vw,96px);margin-bottom:14px}#hues b{display:block;font:400 21px/1.2 var(--serif);color:#fff}
+dialog{border:0;padding:0;width:min(820px,94vw);height:92vh;background:var(--char);color:#fff}dialog::backdrop{background:rgba(12,17,21,.88)}
+dialog div{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px;background:var(--char)}#shut{border-color:rgba(255,255,255,.6)}
+@media(max-width:760px){#cover .three{grid-template-columns:minmax(0,1fr)}#hues{font-size:13px}#hues b{font-size:18px}}
+</style>
+<section id="cover" class="band on"><div class="in">
+  <p class="tag">The full cover</p>
+  <h2>Back, spine, and <em>front</em>.</h2>
+  <img class="wrap" src="wrap.jpg" width="2336" height="1700" alt="The full Listing Power cover laid flat: back cover, spine and front cover">
+  <div class="three">
+    <div><h3>Back</h3><p>The growth story opens the page, from one white box to more than twenty thousand agents. Eleven original rules and three new ones follow, then the author.</p></div>
+    <div><h3>Spine</h3><p>Title, subtitle, and author on one line. Power keeps the colors it wears on the front.</p></div>
+    <div><h3>Front</h3><p>The title leads. The subtitle sits under its own roof, and a gold badge marks ten years.</p></div>
+  </div>
+  <button id="read">Read the back cover</button>
+  <div id="hues">
+    <div><i style="background:#00ff91"></i><b>Power green</b>#00FF91</div><div><i style="background:#0092ff"></i><b>Power blue</b>#0092FF</div><div><i style="background:#ffd21f"></i><b>Badge gold</b>#FFD21F</div><div><i style="background:#f5f3ee"></i><b>Title white</b>#F5F3EE</div><div><i style="background:#05080f;outline:1px solid var(--dark)"></i><b>Night</b>#05080F</div>
+  </div>
+</div></section>
+<dialog id="big" class="on" aria-label="Back cover, large"><div><button id="shut">Close</button></div><img src="back.jpg" loading="lazy" alt="Back cover of Listing Power at reading size"></dialog>
+
+<style>
+#small .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:center}
+#row{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(14px,3vw,48px)}
+#row figure{margin:0}#row figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;line-height:1.45;color:var(--warm)}
+@media(max-width:899px){#small .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="small" class="band"><div class="in">
+  <div><p class="tag">At every size</p><h2>Still clear when it is <em>small</em>.</h2><p style="margin-top:24px">Many readers will meet the book first as a thumbnail on a phone. The title, the badge, and the author hold, even at the smallest size shown here.</p></div>
+  <div id="row">
+    <figure style="flex:0 1 330px"><img src="front.jpg" alt="Front cover, large"><figcaption>In hand</figcaption></figure>
+    <figure style="flex:0 1 150px"><img src="front.jpg" alt="Front cover, medium"><figcaption>On a store page</figcaption></figure>
+    <figure style="flex:0 0 66px"><img src="front.jpg" alt="Front cover, thumbnail"><figcaption>In search</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+#model{padding-bottom:0;background:var(--deep);overflow:clip}
+#model .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px clamp(28px,7vw,110px)}
+#uses{margin:0;border-bottom:1px solid var(--rule)}#uses div{padding:18px 0 20px;border-top:1px solid var(--rule)}#uses dt{font:400 27px/1.2 var(--serif);margin-bottom:4px}#uses dd{margin:0;max-width:52ch;font-size:16px;line-height:1.6;color:var(--warm);text-wrap:pretty}
+#strip{display:flex;justify-content:center;margin-top:clamp(40px,5vw,76px)}#strip img{flex:none;height:clamp(210px,25vw,430px);width:auto;max-width:none;margin-inline:-.6vw}
+@media(max-width:899px){#model .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="model" class="band"><div class="in">
+  <div><p class="tag">Interactive 3D model</p><h2>An interactive model, ready to <em>use</em>.</h2>
+    <p style="margin:24px 0 34px">The book at the top of this page is not a video. It is a 3D model built from the finished cover artwork. It runs in a web browser on a computer or a phone, with nothing to install.</p>
+    <button id="again">Turn the book</button></div>
+  <dl id="uses">
+    <div><dt>For approval</dt><dd>Front, spine, and back are seen together before anything goes to print.</dd></div>
+    <div><dt>For the web</dt><dd>The same model can sit on a book page or a launch site, where visitors turn it themselves.</dd></div>
+    <div><dt>For video</dt><dd>One full turn can be recorded as a short looping clip for social posts, email, and slides.</dd></div>
+    <div><dt>For later editions</dt><dd>When the cover changes, the new artwork goes onto the same model.</dd></div>
+  </dl>
+</div>
+<div id="strip"><img src="turn1.webp" alt=""><img src="turn2.webp" alt=""><img src="turn3.webp" alt="The 3D book shown at five points in one full turn"><img src="turn4.webp" alt=""><img src="turn5.webp" alt=""></div>
+</section>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+
+// Details: centre of the zoom on the 550 x 850 cover, and how far to zoom
+const details = [
+  ['The roof', 'A roofline sits over the subtitle, with Real Estate set in gold.', 418, 118, 2.35],
+  ['The title', 'Power runs from green to blue. The roof, the spine, and the back cover headline carry the same color.', 275, 232, 1.16],
+  ['The badge', 'Ten years and three new rules, in the same gold as Real Estate.', 134, 506, 2.5],
+  ['The waves', 'Fine lines of light cross the lower front and continue onto the back.', 232, 690, 2]
+];
+$('list').innerHTML = details.map(([n, t], i) => `<button aria-pressed="false" id="d${i}"><b>${n}</b><span>${t}</span></button>`).join('');
+let open = -1;
+const show = i => {
+  open = i === open ? -1 : i;
+  details.forEach((d, k) => $('d' + k).setAttribute('aria-pressed', k === open));
+  const [, , x, y, s] = open < 0 ? [0, 0, 0, 0, 1] : details[open];
+  const at = (c, full) => Math.min(0, Math.max(100 - 100 * s, 50 - c / full * 100 * s));
+  $('pic').style.transform = `translate(${at(x, 550)}%,${at(y, 850)}%) scale(${s})`;
+};
+details.forEach((d, i) => { $('d' + i).onclick = () => show(i); });
+
+$('read').onclick = () => $('big').showModal();
+$('shut').onclick = () => $('big').close();
+$('big').onclick = e => { if (e.target === $('big')) $('big').close(); };
+
+const stage = $('stage'), view = $('view'), msg = $('msg');
+const fallback = () => {
+  msg.innerHTML = '<div><img src="front.jpg" alt="Listing Power front cover"><p style="margin-top:12px">This browser can’t show the 3D book, so here is the front cover.</p></div>';
+  $('turn').style.display = 'none';
+};
+
+function start() {
+  // Paperback in inches: 5.5 x 8.5 with a 0.68 spine, as the cover is drawn
+  const W = 5.5, H = 8.5, D = .68, T = .022, DEG = Math.PI / 180;
+  const r = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputEncoding = THREE.sRGBEncoding;
+  view.append(r.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 200);
+
+  // A dim room with light panels, used only for the cover's sheen
+  const room = new THREE.Scene();
+  room.add(new THREE.Mesh(new THREE.SphereGeometry(20, 24, 16), new THREE.MeshBasicMaterial({color: 0x30343c, side: THREE.BackSide})));
+  for (const [x, y, z, w, h, c] of [[-11, 7, 9, 5, 12, 3.2], [13, 4, 5, 3, 12, 2.2], [0, 15, 0, 12, 12, 1.6]]) {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(c, c, c), side: THREE.DoubleSide}));
+    p.position.set(x, y, z); p.lookAt(0, 0, 0); room.add(p);
+  }
+  const env = new THREE.PMREMGenerator(r).fromScene(room, .03).texture;
+  scene.add(new THREE.AmbientLight(0xffffff, .76));
+  const key = new THREE.DirectionalLight(0xffffff, .42); key.position.set(-5, 6, 10); scene.add(key);
+
+  const book = new THREE.Group(); scene.add(book);
+  const paper = across => {
+    const c = document.createElement('canvas'); c.width = across ? 256 : 8; c.height = across ? 8 : 256;
+    const g = c.getContext('2d'); g.fillStyle = '#f0ebdf'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 256; i++) {
+      const s = .5 + .5 * Math.sin(i * 12.9898) * Math.cos(i * 4.1);
+      g.fillStyle = `rgba(96,84,62,${(s * .3).toFixed(3)})`;
+      across ? g.fillRect(i, 0, 1, 8) : g.fillRect(0, i, 8, 1);
+    }
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+    return new THREE.MeshStandardMaterial({map: t, roughness: 1});
+  };
+  const fore = paper(true), ends = paper(false);
+  const block = new THREE.Mesh(new THREE.BoxGeometry(W - .05, H - .05, D - 2 * T), [fore, fore, ends, ends, fore, fore]);
+  block.position.x = -.015; book.add(block);
+  const max = r.capabilities.getMaxAnisotropy();
+  const cover = t => {
+    t.encoding = THREE.sRGBEncoding; t.anisotropy = max;
+    return new THREE.MeshPhysicalMaterial({map: t, roughness: .8, clearcoat: .16, clearcoatRoughness: .3, envMap: env, envMapIntensity: .05});
+  };
+  const edge = new THREE.MeshStandardMaterial({color: 0x0b1220, roughness: .8});
+
+  // Still water: a tinted sheet over a mirrored copy of the book, fading out at its rim
+  const wc = document.createElement('canvas'); wc.width = wc.height = 512;
+  const g = wc.getContext('2d'), im = g.createImageData(512, 512), ease = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+  for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) {
+    const z = y / 511 * 64 - 4, side = 1 - Math.abs(x / 511 - .5) * 2, k = (y * 512 + x) * 4;
+    im.data[k] = 12; im.data[k + 1] = 17; im.data[k + 2] = 21;
+    im.data[k + 3] = 255 * ease(side / .45) * ease((z + 4) / 3.5) * (.6 + .39 * Math.min(1, Math.max(0, z / 24)));
+  }
+  g.putImageData(im, 0, 0);
+  const wt = new THREE.CanvasTexture(wc); wt.encoding = THREE.sRGBEncoding;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(13, 64), new THREE.MeshBasicMaterial({map: wt, transparent: true, depthWrite: false}));
+  water.rotation.x = -Math.PI / 2; water.position.set(0, -H / 2 - .02, 28); scene.add(water);
+  let mirror = null;
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let yaw = -28 * DEG, pitch = 5 * DEG, goal = null, vel = 0, on = !still.matches, dirty = true, last = 0, seen = true, ready = false;
+  const label = () => { $('spin').textContent = on ? 'Pause' : 'Rotate'; };
+  const setSpin = v => { on = v; if (v) goal = null; label(); };
+  still.addEventListener('change', () => setSpin(!still.matches)); label();
+
+  const size = () => { const w = view.clientWidth, h = view.clientHeight; r.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; };
+  const ro = new ResizeObserver(size); ro.observe(view); size();
+  const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); io.observe(stage);
+
+  const face = deg => {
+    setSpin(false); vel = 0;
+    const t = deg * DEG, full = Math.PI * 2; goal = t + Math.round((yaw - t) / full) * full;
+    if (still.matches) { yaw = goal; goal = null; }
+    pitch = 4 * DEG; dirty = true;
+  };
+  $('front').onclick = () => face(0); $('spine').onclick = () => face(90); $('back').onclick = () => face(180);
+  $('spin').onclick = () => setSpin(!on);
+  $('again').onclick = () => { $('top').scrollIntoView(); if (!still.matches) setSpin(true); };
+
+  let px = 0, py = 0, held = null;
+  view.addEventListener('pointerdown', e => { if (held !== null) return; held = e.pointerId; px = e.clientX; py = e.clientY; view.setPointerCapture(held); view.classList.add('held'); goal = null; vel = 0; });
+  view.addEventListener('pointermove', e => {
+    if (e.pointerId !== held) return;
+    const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+    yaw += dx * .008; vel = dx * .48; if (e.pointerType === 'mouse') pitch = Math.min(24 * DEG, Math.max(1.5 * DEG, pitch + dy * .004)); dirty = true;
+  });
+  const up = e => { if (e.pointerId !== held) return; held = null; view.classList.remove('held'); if (still.matches) vel = 0; };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  view.addEventListener('keydown', e => { const d = {ArrowLeft: -10, ArrowRight: 10}[e.key]; if (!d) return; e.preventDefault(); setSpin(false); goal = null; yaw += d * DEG; dirty = true; });
+
+  const draw = () => {
+    book.rotation.y = yaw; if (mirror) mirror.rotation.y = yaw;
+    const half = Math.tan(cam.fov * DEG / 2), dist = Math.max(H / .66 / 2 / half, 7.2 / 2 / (half * cam.aspect)) + 1;
+    const mid = -H / 2 + (innerWidth < 1000 ? .2 : .27) * 2 * half * dist;
+    cam.position.set(0, mid + Math.sin(pitch) * dist, Math.cos(pitch) * dist); cam.lookAt(0, mid, 0); r.render(scene, cam);
+  };
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (held === null) {
+      if (goal !== null) { yaw += (goal - yaw) * (1 - Math.exp(-6 * dt)); if (Math.abs(goal - yaw) < .0005) { yaw = goal; goal = null; } dirty = true; }
+      else {
+        if (Math.abs(vel) > .02) { yaw += vel * dt; vel *= Math.exp(-3.5 * dt); dirty = true; }
+        if (on) { yaw += .42 * dt; dirty = true; }
+      }
+    }
+    if (dirty && seen) { draw(); dirty = false; }
+    requestAnimationFrame(frame);
+  };
+
+  const L = new THREE.TextureLoader(), load = f => new Promise((ok, no) => L.load(f, ok, undefined, no));
+  Promise.all(['front.jpg', 'spine.jpg', 'back.jpg'].map(load)).then(([f, s, b]) => {
+    const add = (w, d, i, t, x, z) => { const m = Array(6).fill(edge); m[i] = cover(t); const q = new THREE.Mesh(new THREE.BoxGeometry(w, H, d), m); q.position.set(x, 0, z); book.add(q); };
+    add(W, T, 4, f, 0, D / 2 - T / 2); add(W, T, 5, b, 0, -D / 2 + T / 2); add(T, D, 1, s, -W / 2 - T / 2, 0);
+    mirror = book.clone(); mirror.scale.y = -1; mirror.position.y = -H - .04; scene.add(mirror);
+    msg.style.display = 'none'; dirty = true; ready = true; requestAnimationFrame(frame);
+  }).catch(fallback);
+}
+try { start(); } catch (e) { fallback(); }
+}
+</script>
+</body>
+</html>
